@@ -1,0 +1,537 @@
+/* QR Page Styles - Version Avancée */
+
+/* Sub Navigation */
+.sub-navbar {
+    margin-top: 76px; /* Height of main navbar */
+    position: sticky;
+    top: 76px;
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    background: rgba(248, 250, 252, 0.95) !important;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none; /* Firefox */
+}
+
+.sub-navbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+.qr-type-btn {
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    background: white;
+    color: var(--secondary);
+    white-space: nowrap;
+}
+
+.qr-type-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.qr-type-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* Main Content */
+.main-content {
+    min-height: calc(100vh - 200px);
+}
+
+/* Form Fields */
+.personalization-section, .advanced-options {
+    border-top: 2px solid var(--border);
+    padding-top: 2rem;
+    margin-top: 2rem;
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-light) !important;
+    color: var(--primary) !important;
+}
+
+.module-style-btn {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.module-style-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.module-style-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* QR Preview */
+.qr-preview-container {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--light);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.qr-preview-container.with-bg {
+    background-size: cover;
+    background-position: center;
+}
+
+.qr-placeholder {
+    text-align: center;
+    color: var(--secondary);
+    z-index: 1;
+}
+
+.qr-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+/* Métriques */
+.metrics-card {
+    background: var(--light);
+    border-radius: 12px;
+    padding: 1rem;
+    border-left: 4px solid var(--primary);
+}
+
+.metric-item {
+    padding: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.metric-item small {
+    font-size: 0.75rem;
+}
+
+/* Scan Preview */
+.scan-preview {
+    border-left: 4px solid var(--primary);
+}
+
+.scan-preview-content {
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Historique */
+.history-section {
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.history-item {
+    padding: 0.5rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.history-item:hover {
+    border-color: var(--primary);
+    transform: translateX(5px);
+}
+
+.history-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--primary-light);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+
+/* Media Preview */
+.media-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.media-preview img, .media-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.media-preview.audio {
+    background: linear-gradient(135deg, var(--primary-light), #e0f2fe);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sub-navbar {
+        margin-top: 70px;
+        top: 70px;
+        padding: 0.5rem 0;
+    }
+    
+    .qr-type-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .main-content {
+        padding-top: 1rem !important;
+    }
+    
+    .qr-preview-container {
+        min-height: 250px;
+    }
+    
+    .module-style-btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+    }
+}
+
+/* Form Control Color */
+.form-control-color {
+    height: 50px;
+    width: 100%;
+    padding: 0.375rem;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+}
+
+/* Range Slider */
+.form-range::-webkit-slider-thumb {
+    background: var(--primary);
+    border: 2px solid white;
+    box-shadow: var(--shadow);
+    width: 20px;
+    height: 20px;
+}
+
+.form-range::-moz-range-thumb {
+    background: var(--primary);
+    border: 2px solid white;
+    box-shadow: var(--shadow);
+    width: 20px;
+    height: 20px;
+}
+
+/* File Upload Preview */
+#logoPreview img, #bgImagePreview img {
+    max-width: 100px;
+    max-height: 100px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+}
+
+/* Button States */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* QR Code avec logo */
+.qr-with-logo {
+    position: relative;
+}
+
+.qr-logo-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+/* Gradient Style */
+.qr-gradient {
+    background: linear-gradient(45deg, var(--primary), var(--secondary)) !important;
+}
+
+/* Formats badges */
+.formats-footer .badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+/* Animations */
+@keyframes qrPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.qr-animated {
+    animation: qrPulse 2s infinite;
+}
+
+/* Data Matrix Preview */
+.data-matrix-preview {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    margin: 0 auto;
+    width: 120px;
+}
+
+.data-matrix-cell {
+    aspect-ratio: 1;
+    background: var(--dark);
+    border-radius: 1px;
+}
+
+/* Loading State */
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 3px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Success/Error States */
+.qr-success {
+    border-color: var(--success) !important;
+}
+
+.qr-error {
+    border-color: #ef4444 !important;
+}
+
+/* Tooltip Custom */
+.custom-tooltip {
+    position: relative;
+    display: inline-block;
+}
+
+.custom-tooltip .tooltip-text {
+    visibility: hidden;
+    background-color: var(--dark);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 10px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.875rem;
+}
+
+.custom-tooltip:hover .tooltip-text {
+    visibility: visible;
+}
+
+/* Batch Grid */
+.batch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.batch-item {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.batch-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* Media Queries for larger screens */
+@media (min-width: 1200px) {
+    .sub-navbar .container {
+        max-width: 100%;
+        padding: 0 2rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .sub-navbar,
+    .personalization-section,
+    .advanced-options,
+    .download-section:not(#qrPreview) {
+        display: none !important;
+    }
+    
+    .qr-preview-container {
+        border: none !important;
+        min-height: auto !important;
+    }
+}
+/* Styles pour le téléversement de fichiers */
+.file-upload-area {
+    background-color: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.file-upload-area:hover {
+    background-color: #e9ecef;
+    border-color: #6c757d;
+}
+
+.file-upload-area.drag-over {
+    background-color: #e7f1ff;
+    border-color: #0d6efd;
+}
+
+.upload-placeholder {
+    color: #6c757d;
+}
+
+.upload-placeholder i {
+    transition: transform 0.3s ease;
+}
+
+.file-upload-area:hover .upload-placeholder i {
+    transform: translateY(-5px);
+}
+
+.file-preview {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    text-align: center;
+}
+
+.file-preview img {
+    max-height: 150px;
+    border-radius: 6px;
+}
+
+.file-preview-scan {
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.history-item {
+    transition: all 0.2s ease;
+    background-color: #f8f9fa;
+}
+
+.history-item:hover {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.qr-placeholder {
+    padding: 40px 20px;
+    text-align: center;
+    color: #6c757d;
+}
+
+.qr-placeholder i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+/* Animation de scan */
+.scan-preview.scanning {
+    animation: scan-pulse 1s ease-in-out;
+}
+
+@keyframes scan-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(13, 110, 253, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(13, 110, 253, 0); }
+}
+
+/* Style pour les boutons de type QR */
+.qr-type-btn.active {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+
+/* Amélioration des métriques */
+.metric-item {
+    padding: 8px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+    border: 1px solid #dee2e6;
+}
+
+.metric-item small {
+    font-size: 0.75rem;
+}
+
+/* Ajustement pour les écrans mobiles */
+@media (max-width: 768px) {
+    .sub-navbar .d-flex {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 10px;
+    }
+    
+    .qr-type-btn {
+        white-space: nowrap;
+    }
+}
+@media (max-width: 991.98px) {
+    .main-content .row > .col-lg-6:first-child {
+        margin-bottom: 2rem !important;
+    }
+}

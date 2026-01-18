@@ -1,0 +1,120 @@
+/* Styles avancés pour le générateur QR */
+
+/* Animations de scan */
+@keyframes scanning {
+    0% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(67, 97, 238, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(67, 97, 238, 0); }
+}
+
+.scanning {
+    animation: scanning 1s infinite;
+}
+
+/* Styles des modules QR */
+.qr-style-circle canvas,
+.qr-style-dot canvas,
+.qr-style-rounded canvas,
+.qr-style-gradient canvas {
+    border-radius: 15px;
+}
+
+/* Preview des médias */
+.media-preview {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: contain;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+}
+
+/* Historique */
+.history-item {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.history-item:hover {
+    background-color: var(--primary-light);
+    transform: translateX(5px);
+}
+
+/* Boutons de simulation */
+#simulateScan, #testQR {
+    transition: all 0.2s ease;
+}
+
+#simulateScan:hover {
+    transform: scale(1.05);
+}
+
+/* Responsive pour les formulaires complexes */
+@media (max-width: 768px) {
+    .btn-group.w-100 .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.75rem;
+    }
+    
+    .personalization-section .row {
+        margin-bottom: 1rem;
+    }
+    
+    .module-style-btn {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: inherit;
+    z-index: 10;
+}
+
+/* Tooltips personnalisés */
+.custom-tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.custom-tooltip .tooltip-content {
+    visibility: hidden;
+    background-color: var(--dark);
+    color: white;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 10px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.875rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.custom-tooltip:hover .tooltip-content {
+    visibility: visible;
+    opacity: 1;
+}
+
+/* Styles pour les champs de formulaire conditionnels */
+.conditional-field {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease-out;
+}
+
+.conditional-field.show {
+    max-height: 500px;
+}

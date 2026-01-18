@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SamaQRCode - Générateur de QR Codes Avancé</title>
+    
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- QR Code Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/qr.css">
+    <link rel="stylesheet" href="assets/css/qr-advanced.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+</head>
+<body>
+
+<!-- Navigation Principale -->
+<nav class="navbar navbar-expand-lg navbar-light fixed-top bg-white shadow-sm py-3">
+    <div class="container">
+        <!-- Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="index.html">
+            <div class="logo-wrapper me-2">
+                <div class="logo-icon">
+                    <i class="bi bi-qr-code-scan"></i>
+                </div>
+            </div>
+            <div>
+                <span class="fw-bold fs-4 logo-text-primary">Sama</span>
+                <span class="fw-bold fs-4 logo-text-dark">QRCode</span>
+            </div>
+        </a>
+
+        <!-- Boutons d'action -->
+        <div class="d-flex align-items-center">
+            <!-- Bouton QR Code (actif) -->
+            <a href="qr.html" class="btn btn-primary me-2 nav-btn">
+                <i class="bi bi-qr-code me-2"></i>
+                <span class="d-none d-md-inline">QR Code</span>
+            </a>
+            
+            <!-- Bouton Créer Carte -->
+            <a href="carte.html" class="btn btn-outline-primary me-2 nav-btn">
+                <i class="bi bi-person-vcard me-2"></i>
+                <span class="d-none d-md-inline">Créer une Carte</span>
+            </a>
+            
+            <!-- Bouton Contact -->
+            <a href="index.html#contact" class="btn btn-outline-secondary nav-btn">
+                <i class="bi bi-envelope me-2"></i>
+                <span class="d-none d-md-inline">Contact</span>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Sous-navigation - Types de QR Codes -->
+<div class="sub-navbar py-3 bg-light border-bottom">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+            <button class="btn qr-type-btn active" data-type="url">
+                <i class="bi bi-link-45deg me-2"></i>URL/Site Web
+            </button>
+            <button class="btn qr-type-btn" data-type="tel">
+                <i class="bi bi-telephone me-2"></i>Téléphone
+            </button>
+            <button class="btn qr-type-btn" data-type="email">
+                <i class="bi bi-envelope me-2"></i>Email
+            </button>
+            <button class="btn qr-type-btn" data-type="whatsapp">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp
+            </button>
+            <button class="btn qr-type-btn" data-type="vcard">
+                <i class="bi bi-person-vcard me-2"></i>vCard
+            </button>
+            <button class="btn qr-type-btn" data-type="wifi">
+                <i class="bi bi-wifi me-2"></i>WiFi
+            </button>
+            <button class="btn qr-type-btn" data-type="text">
+                <i class="bi bi-text-paragraph me-2"></i>Texte
+            </button>
+            <button class="btn qr-type-btn" data-type="image">
+                <i class="bi bi-image me-2"></i>Image
+            </button>
+            <button class="btn qr-type-btn" data-type="video">
+                <i class="bi bi-play-circle me-2"></i>Vidéo
+            </button>
+            <button class="btn qr-type-btn" data-type="audio">
+                <i class="bi bi-music-note me-2"></i>Audio
+            </button>
+            <button class="btn qr-type-btn" data-type="pdf">
+                <i class="bi bi-file-earmark-pdf me-2"></i>PDF
+            </button>
+            <button class="btn qr-type-btn" data-type="location">
+                <i class="bi bi-geo-alt me-2"></i>Localisation
+            </button>
+            <button class="btn qr-type-btn" data-type="event">
+                <i class="bi bi-calendar-event me-2"></i>Événement
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="main-content pt-8 pb-6">
+    <div class="container">
+        <div class="row">
+            <!-- Formulaire Gauche -->
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <!-- Titre Dynamique -->
+                <div class="mb-4">
+                    <h1 class="display-5 fw-bold mb-2" id="qrTypeTitle">QR Code pour URL/Site Web</h1>
+                    <p class="text-muted" id="qrTypeDescription">
+                        Créez un QR code qui redirige vers votre site web, page spécifique ou application.
+                    </p>
+                </div>
+
+                <!-- Formulaire Principal -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <form id="qrForm">
+                            <!-- Champs Dynamiques selon le type -->
+                            <div id="formFields">
+                                <!-- Le champ d'entrée est maintenant généré dynamiquement par le JS selon le type QR -->
+                            </div>
+
+                            <!-- Section Options Avancées -->
+                            <div class="advanced-options mt-4">
+                                <div class="accordion" id="advancedAccordion">
+                                    <div class="accordion-item border-0">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button bg-light text-dark fw-bold" type="button" 
+                                                    data-bs-toggle="collapse" data-bs-target="#advancedSettings">
+                                                <i class="bi bi-gear me-2"></i>Options avancées
+                                            </button>
+                                        </h2>
+                                        <div id="advancedSettings" class="accordion-collapse collapse">
+                                            <div class="accordion-body pt-4">
+                                                
+                                                <!-- Encodage personnalisé -->
+                                                <div class="mb-4" id="customEncodingSection">
+                                                    <label class="form-label fw-bold">Encodage personnalisé</label>
+                                                    <select class="form-select" id="encodingType">
+                                                        <option value="auto">Auto-détection</option>
+                                                        <option value="utf8">UTF-8 (Recommandé)</option>
+                                                        <option value="latin1">Latin-1</option>
+                                                        <option value="numeric">Numérique</option>
+                                                        <option value="alphanumeric">Alphanumérique</option>
+                                                        <option value="byte">Byte/Binaire</option>
+                                                    </select>
+                                                    <div class="form-text">
+                                                        Choisissez le type d'encodage pour optimiser la taille du QR code.
+                                                    </div>
+                                                </div>
+
+                                                <!-- Correction d'erreur -->
+                                                <div class="mb-4">
+                                                    <label class="form-label fw-bold">Correction d'erreur</label>
+                                                    <select class="form-select" id="errorCorrection">
+                                                        <option value="L">Faible (7%)</option>
+                                                        <option value="M">Moyenne (15%)</option>
+                                                        <option value="Q">Bonne (25%)</option>
+                                                        <option value="H">Haute (30%)</option>
+                                                    </select>
+                                                    <div class="form-text">
+                                                        Niveau de redondance pour permettre la lecture même si le QR est partiellement endommagé.
+                                                    </div>
+                                                </div>
+
+                                                <!-- Format de sortie -->
+                                                <div class="mb-4">
+                                                    <label class="form-label fw-bold">Format de sortie</label>
+                                                    <div class="d-flex flex-wrap gap-3">
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="radio" name="outputFormat" 
+                                                                   id="formatStatic" value="static" checked>
+                                                            <label class="form-check-label" for="formatStatic">
+                                                                QR Statique
+                                                            </label>
+                                                        </div>
+                                                        <div class="form-check">
+                                                            <input class="form-check-input" type="radio" name="outputFormat" 
+                                                                   id="formatDynamic" value="dynamic">
+                                                            <label class="form-check-label" for="formatDynamic">
+                                                                QR Dynamique
+                                                            </label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-text">
+                                                        <span class="text-success">QR statique</span> : Contenu fixe<br>
+                                                        <span class="text-primary">QR dynamique</span> : Contenu modifiable via URL (nécessite un hébergement)
+                                                    </div>
+                                                </div>
+
+                                                <!-- Mots-clés SEO -->
+                                                <div class="mb-4" id="seoSection">
+                                                    <label class="form-label fw-bold">Mots-clés SEO (optionnel)</label>
+                                                    <input type="text" class="form-control" id="seoKeywords" 
+                                                           placeholder="business, contact, professionnel, senegal">
+                                                    <div class="form-text">
+                                                        Ajoutez des mots-clés pour optimiser la découverte de votre QR code.
+                                                    </div>
+                                                </div>
+
+                                                <!-- Expiration -->
+                                                <div class="mb-4" id="expirationSection">
+                                                    <label class="form-label fw-bold">Date d'expiration (optionnel)</label>
+                                                    <input type="date" class="form-control" id="expirationDate">
+                                                    <div class="form-text">
+                                                        Le QR code deviendra invalide après cette date.
+                                                    </div>
+                                                </div>
+
+                                                <!-- Protection par mot de passe -->
+                                                <div class="mb-4" id="passwordSection">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" id="enablePassword">
+                                                        <label class="form-check-label fw-bold" for="enablePassword">
+                                                            Protection par mot de passe
+                                                        </label>
+                                                    </div>
+                                                    <div class="mt-2" id="passwordFields" style="display: none;">
+                                                        <input type="password" class="form-control mb-2" id="qrPassword" 
+                                                               placeholder="Mot de passe">
+                                                        <input type="password" class="form-control" id="qrPasswordConfirm" 
+                                                               placeholder="Confirmer le mot de passe">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Section Personnalisation -->
+                            <div class="personalization-section mt-4">
+                                <h4 class="fw-bold mb-4">
+                                    <i class="bi bi-palette me-2 text-primary"></i>Personnalisation avancée
+                                </h4>
+                                
+                                <!-- Couleurs -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Couleur du QR Code</label>
+                                        <input type="color" class="form-control form-control-color" 
+                                               id="qrColor" value="#000000" title="Choisir couleur">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Couleur de fond</label>
+                                        <input type="color" class="form-control form-control-color" 
+                                               id="bgColor" value="#ffffff" title="Choisir couleur de fond">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label">Couleur des yeux</label>
+                                        <input type="color" class="form-control form-control-color" 
+                                               id="eyeColor" value="#000000" title="Choisir couleur des yeux">
+                                    </div>
+                                </div>
+
+                                <!-- Style des modules -->
+                                <div class="mb-4">
+                                    <label class="form-label mb-3">Style des modules</label>
+                                    <div class="d-flex flex-wrap gap-3">
+                                        <button type="button" class="btn module-style-btn active" data-style="square">
+                                            <i class="bi bi-square me-2"></i>Carrés
+                                        </button>
+                                        <button type="button" class="btn module-style-btn" data-style="circle">
+                                            <i class="bi bi-circle me-2"></i>Ronds
+                                        </button>
+                                        <button type="button" class="btn module-style-btn" data-style="dot">
+                                            <i class="bi bi-dot me-2"></i>Points
+                                        </button>
+                                        <button type="button" class="btn module-style-btn" data-style="rounded">
+                                            <i class="bi bi-square-fill me-2"></i>Arrondis
+                                        </button>
+                                        <button type="button" class="btn module-style-btn" data-style="gradient">
+                                            <i class="bi bi-gradient me-2"></i>Dégradé
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Logo et overlay -->
+                                <div class="mb-4">
+                                    <label class="form-label">Logo personnalisé (optionnel)</label>
+                                    <div class="border rounded p-3">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-4 text-center mb-3 mb-md-0">
+                                                <div id="logoPreview" class="mb-3">
+                                                    <i class="bi bi-image text-muted fs-1"></i>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="d-flex gap-2 mb-3">
+                                                    <input type="file" class="form-control" id="logoUpload" 
+                                                           accept="image/*" style="display: none;">
+                                                    <button type="button" class="btn btn-outline-primary w-100" 
+                                                            id="logoUploadBtn">
+                                                        <i class="bi bi-upload me-2"></i>Choisir un logo
+                                                    </button>
+                                                    <button type="button" class="btn btn-outline-danger" id="removeLogo" 
+                                                            style="display: none;">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </div>
+                                                <div class="form-text">
+                                                    PNG, JPG, SVG - max 1MB. Le logo sera placé au centre.
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Options logo -->
+                                        <div class="row g-3 mt-3" id="logoOptions" style="display: none;">
+                                            <div class="col-md-6">
+                                                <label class="form-label small">Taille du logo</label>
+                                                <input type="range" class="form-range" id="logoSize" min="10" max="50" value="25">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label small">Opacité</label>
+                                                <input type="range" class="form-range" id="logoOpacity" min="10" max="100" value="100">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Background image -->
+                                <div class="mb-4">
+                                    <div class="form-check form-switch mb-3">
+                                        <input class="form-check-input" type="checkbox" id="enableBgImage">
+                                        <label class="form-check-label fw-medium" for="enableBgImage">
+                                            Image de fond
+                                        </label>
+                                    </div>
+                                    <div id="bgImageFields" style="display: none;">
+                                        <div class="border rounded p-3">
+                                            <div class="row">
+                                                <div class="col-md-4 text-center mb-3">
+                                                    <div id="bgImagePreview">
+                                                        <i class="bi bi-image text-muted fs-1"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <input type="file" class="form-control mb-2" id="bgImageUpload" 
+                                                           accept="image/*">
+                                                    <div class="form-text small">
+                                                        L'image sera utilisée comme arrière-plan du QR code.
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Taille et qualité -->
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label">Taille du QR code</label>
+                                        <input type="range" class="form-range" id="qrSize" min="100" max="1000" value="300" step="50">
+                                        <div class="d-flex justify-content-between small">
+                                            <span>100px</span>
+                                            <span>300px</span>
+                                            <span>1000px</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Qualité d'export</label>
+                                        <select class="form-select" id="exportQuality">
+                                            <option value="1">Haute (300 DPI)</option>
+                                            <option value="0.8">Moyenne (150 DPI)</option>
+                                            <option value="0.5">Basse (72 DPI)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Texte personnalisé -->
+                                <div class="mb-4">
+                                    <label class="form-label">Texte sous le QR (optionnel)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="bi bi-chat-text"></i>
+                                        </span>
+                                        <input type="text" class="form-control" id="captionText" 
+                                               placeholder="Ex: Scannez pour visiter notre site">
+                                    </div>
+                                </div>
+
+                                <!-- Style du texte -->
+                                <div class="row g-3 mb-4" id="captionStyle" style="display: none;">
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Couleur du texte</label>
+                                        <input type="color" class="form-control form-control-color" 
+                                               id="captionColor" value="#000000">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label small">Taille de police</label>
+                                        <select class="form-select form-select-sm" id="captionSize">
+                                            <option value="12">Petit</option>
+                                            <option value="14" selected>Moyen</option>
+                                            <option value="16">Grand</option>
+                                            <option value="18">Très grand</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bouton Générer -->
+                            <div class="d-grid gap-2 mt-5">
+                                <button type="submit" class="btn btn-primary btn-lg py-3">
+                                    <i class="bi bi-magic me-2"></i>Générer le QR Code
+                                </button>
+                                <button type="button" class="btn btn-outline-primary" id="generateMultiple">
+                                    <i class="bi bi-collection me-2"></i>Générer en batch
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview Droite -->
+            <div class="col-lg-6">
+                <!-- Preview Card -->
+                <div class="sticky-xl-top" style="top: 100px;">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-header bg-gradient-primary text-white py-3">
+                            <h4 class="fw-bold mb-0">
+                                <i class="bi bi-eye me-2"></i>Prévisualisation & Export
+                            </h4>
+                        </div>
+                        <div class="card-body p-4">
+                            <!-- QR Code Preview -->
+                            <div class="text-center mb-4">
+                                <div id="qrPreview" class="qr-preview-container">
+                                    <div class="qr-placeholder">
+                                        <i class="bi bi-qr-code fs-1 text-muted"></i>
+                                        <p class="mt-3 text-muted">Votre QR code apparaîtra ici</p>
+                                    </div>
+                                </div>
+                                <!-- Légende -->
+                                <div id="captionPreview" class="mt-3 text-center" style="display: none;"></div>
+                            </div>
+
+                            <!-- Métriques du QR -->
+                            <div class="metrics-card mb-4">
+                                <h6 class="fw-bold mb-3">
+                                    <i class="bi bi-speedometer2 me-2"></i>Métriques techniques
+                                </h6>
+                                <div class="row g-2">
+                                    <div class="col-6">
+                                        <div class="metric-item">
+                                            <small class="text-muted">Version</small>
+                                            <div class="fw-bold" id="metricVersion">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-item">
+                                            <small class="text-muted">Modules</small>
+                                            <div class="fw-bold" id="metricModules">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-item">
+                                            <small class="text-muted">Capacité</small>
+                                            <div class="fw-bold" id="metricCapacity">-</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="metric-item">
+                                            <small class="text-muted">Taille fichier</small>
+                                            <div class="fw-bold" id="metricSize">-</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Téléchargement & Partage -->
+                            <div class="download-section">
+                                <h6 class="fw-bold mb-3">
+                                    <i class="bi bi-download me-2"></i>Exporter & Partager
+                                </h6>
+                                
+                                <!-- Formats image -->
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <button class="btn btn-outline-primary w-100" id="downloadPNG" disabled>
+                                            <i class="bi bi-file-image me-1"></i>PNG
+                                        </button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button class="btn btn-outline-primary w-100" id="downloadSVG" disabled>
+                                            <i class="bi bi-filetype-svg me-1"></i>SVG
+                                        </button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button class="btn btn-outline-primary w-100" id="downloadPDF" disabled>
+                                            <i class="bi bi-file-earmark-pdf me-1"></i>PDF
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Partage social -->
+                                <div class="row g-2 mb-4">
+                                    <div class="col-3">
+                                        <button class="btn btn-outline-success w-100" id="shareWhatsApp" disabled>
+                                            <i class="bi bi-whatsapp"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="btn btn-outline-info w-100" id="shareTelegram" disabled>
+                                            <i class="bi bi-telegram"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="btn btn-outline-primary w-100" id="copyLink" disabled>
+                                            <i class="bi bi-link"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="btn btn-outline-secondary w-100" id="embedCode" disabled>
+                                            <i class="bi bi-code-slash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- QR code numérique -->
+                                <div class="mb-4">
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light">
+                                            <i class="bi bi-qr-code-scan"></i>
+                                        </span>
+                                        <input type="text" class="form-control" id="qrDataUrl" 
+                                               placeholder="URL des données QR" readonly>
+                                        <button class="btn btn-outline-secondary" id="copyDataUrl" disabled>
+                                            <i class="bi bi-clipboard"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Prévisualisation scan -->
+                                <div class="scan-preview mt-4 p-3 bg-light rounded">
+                                    <h6 class="fw-bold mb-3">
+                                        <i class="bi bi-phone me-2"></i>Simulation après scan
+                                    </h6>
+                                    <div id="scanPreview" class="p-3 bg-white rounded border">
+                                        <div class="scan-preview-content text-center">
+                                            <i class="bi bi-phone text-muted fs-1 mb-3"></i>
+                                            <p class="mb-0 text-muted">
+                                                Scannez pour voir ce qui s'affichera...
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Options de simulation -->
+                                    <div class="mt-3 d-flex gap-2">
+                                        <button class="btn btn-sm btn-outline-primary" id="simulateScan">
+                                            <i class="bi bi-play me-1"></i>Simuler le scan
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-secondary" id="testQR">
+                                            <i class="bi bi-check-circle me-1"></i>Tester le QR
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Historique -->
+                                <div class="history-section mt-4">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <h6 class="fw-bold mb-0">
+                                            <i class="bi bi-clock-history me-2"></i>Historique récent
+                                        </h6>
+                                        <button class="btn btn-sm btn-outline-secondary" id="clearHistory">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div id="qrHistory" class="history-list">
+                                        <!-- Historique chargé dynamiquement -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="footer py-5 bg-dark text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <div class="footer-brand mb-4">
+                    <i class="bi bi-qr-code-scan fs-3 text-primary me-2"></i>
+                    <span class="footer-logo fw-bold fs-4">SamaQRCode</span>
+                </div>
+                <p class="footer-text text-muted mb-4">
+                    Votre solution professionnelle pour QR codes et cartes digitales. Simple, rapide, efficace.
+                </p>
+            </div>
+            
+            <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                <h6 class="footer-title fw-bold mb-4">Produit</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="qr.html" class="footer-link text-muted text-decoration-none">QR Code</a></li>
+                    <li class="mb-2"><a href="carte.html" class="footer-link text-muted text-decoration-none">Carte Digitale</a></li>
+                    <li class="mb-2"><a href="#demo" class="footer-link text-muted text-decoration-none">Démonstration</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                <h6 class="footer-title fw-bold mb-4">Entreprise</h6>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><a href="#contact" class="footer-link text-muted text-decoration-none">Contact</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link text-muted text-decoration-none">À propos</a></li>
+                    <li class="mb-2"><a href="#" class="footer-link text-muted text-decoration-none">Confidentialité</a></li>
+                </ul>
+            </div>
+            
+            <div class="col-lg-4 col-md-4">
+                <h6 class="footer-title fw-bold mb-4">Restez connecté</h6>
+                <div class="social-links mb-4">
+                    <a href="#" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light btn-sm me-2">
+                        <i class="bi bi-twitter"></i>
+                    </a>
+                    <a href="#" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-linkedin"></i>
+                    </a>
+                </div>
+                <p class="footer-copyright text-muted small">
+                    © 2024 SamaQRCode. Conçu avec passion au Sénégal.
+                </p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal pour les médias -->
+<div class="modal fade" id="mediaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Gestion des médias</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="mediaModalContent">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal pour le batch -->
+<div class="modal fade" id="batchModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Génération en batch</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="batchModalContent">
+                <!-- Contenu batch -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- JSZip pour export multiple -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+
+<!-- À la fin du body, dans cet ordre -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- FileSaver pour téléchargement -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+<!-- Charger le script principal APRÈS les fonctions de téléversement -->
+<script src="assets/js/qr.js"></script>
+<script src="assets/js/qr-advanced.js"></script>
+
+
+</body>
+</html>
