@@ -1,4 +1,4 @@
-// Variables globales pour stocker les images téléversées
+// ================== VARIABLES GLOBALES ==================
 window.currentLogo = null;
 window.currentBgImage = null;
 window.generatedQR = null;
@@ -6,7 +6,7 @@ window.uploadedQRFile = null;
 window.currentQRContent = null;
 window.currentQRType = 'url';
 
-// Fonctions de gestion des téléversements
+// ================== INITIALISATION DES TÉLÉVERSEMENTS ==================
 function initFileUploads() {
     console.log("Initialisation des téléversements...");
     
@@ -52,6 +52,7 @@ function initFileUploads() {
     }
 }
 
+// ================== LOGO : UPLOAD, SUPPRESSION ==================
 function handleLogoUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -106,6 +107,42 @@ function handleLogoUpload(e) {
     reader.readAsDataURL(file);
 }
 
+function removeLogo() {
+    window.currentLogo = null;
+    
+    // Réinitialiser l'aperçu
+    const logoPreview = document.getElementById('logoPreview');
+    if (logoPreview) {
+        logoPreview.innerHTML = '<i class="bi bi-image text-muted fs-1"></i>';
+    }
+    
+    // Cacher le bouton de suppression
+    const removeLogoBtn = document.getElementById('removeLogo');
+    if (removeLogoBtn) {
+        removeLogoBtn.style.display = 'none';
+    }
+    
+    // Cacher les options du logo
+    const logoOptions = document.getElementById('logoOptions');
+    if (logoOptions) {
+        logoOptions.style.display = 'none';
+    }
+    
+    // Réinitialiser le champ de fichier
+    const logoUploadInput = document.getElementById('logoUpload');
+    if (logoUploadInput) {
+        logoUploadInput.value = '';
+    }
+    
+    // Régénérer le QR code si existant
+    if (window.generatedQR) {
+        generateQRCode();
+    }
+    
+    showNotification('Logo supprimé', 'info');
+}
+
+// ================== IMAGE DE FOND : UPLOAD ==================
 function handleBgImageUpload(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -148,7 +185,7 @@ function handleBgImageUpload(e) {
     reader.readAsDataURL(file);
 }
 
-// Fonction pour gérer le téléversement de fichiers pour les QR codes
+// ================== UPLOAD FICHIER POUR QR (image/audio/video/pdf) ==================
 function handleFileUploadForQR(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -212,42 +249,7 @@ function handleFileUploadForQR(e) {
     showNotification('Fichier téléversé avec succès', 'success');
 }
 
-function removeLogo() {
-    window.currentLogo = null;
-    
-    // Réinitialiser l'aperçu
-    const logoPreview = document.getElementById('logoPreview');
-    if (logoPreview) {
-        logoPreview.innerHTML = '<i class="bi bi-image text-muted fs-1"></i>';
-    }
-    
-    // Cacher le bouton de suppression
-    const removeLogoBtn = document.getElementById('removeLogo');
-    if (removeLogoBtn) {
-        removeLogoBtn.style.display = 'none';
-    }
-    
-    // Cacher les options du logo
-    const logoOptions = document.getElementById('logoOptions');
-    if (logoOptions) {
-        logoOptions.style.display = 'none';
-    }
-    
-    // Réinitialiser le champ de fichier
-    const logoUploadInput = document.getElementById('logoUpload');
-    if (logoUploadInput) {
-        logoUploadInput.value = '';
-    }
-    
-    // Régénérer le QR code si existant
-    if (window.generatedQR) {
-        generateQRCode();
-    }
-    
-    showNotification('Logo supprimé', 'info');
-}
-
-// Fonction pour adapter le champ d'entrée selon le type QR
+// ================== FORMULAIRES DYNAMIQUES SELON LE TYPE ==================
 function adaptFormFields() {
     const formFields = document.getElementById('formFields');
     if (!formFields) return;
@@ -307,7 +309,6 @@ function adaptFormFields() {
     }
 }
 
-// Fonction pour obtenir le formulaire spécifique pour chaque type
 function getFormForType(type) {
     switch(type) {
         case 'url':
@@ -576,7 +577,7 @@ function getFormForType(type) {
     }
 }
 
-// Fonction pour obtenir la position actuelle
+// ================== OUTILS FORMULAIRES (géoloc, visibilité mdp) ==================
 window.getCurrentLocation = function() {
     if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(function(position) {
@@ -591,7 +592,6 @@ window.getCurrentLocation = function() {
     }
 };
 
-// Fonction pour basculer la visibilité du mot de passe
 window.togglePasswordVisibility = function(inputId) {
     const input = document.getElementById(inputId);
     const button = input.nextElementSibling;
@@ -606,7 +606,7 @@ window.togglePasswordVisibility = function(inputId) {
     }
 };
 
-// Fonction pour formater le contenu selon le type
+// ================== FORMATAGE DU CONTENU POUR CHAQUE TYPE ==================
 function getContentForQRType() {
     const type = window.currentQRType;
     
@@ -615,7 +615,7 @@ function getContentForQRType() {
             const url = document.getElementById('qrContent')?.value;
             if (!url) {
                 showNotification('Veuillez entrer une URL', 'error');
-                return null;
+                return
             }
             return url.startsWith('http') ? url : 'https://' + url;
             
@@ -773,14 +773,13 @@ function getContentForQRType() {
     }
 }
 
-// Fonction pour formater la date pour ICS
 function formatDateTimeForICS(dateTimeString) {
     if (!dateTimeString) return '';
     const date = new Date(dateTimeString);
     return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
 }
 
-// Fonction de notification
+// ================== NOTIFICATIONS ==================
 function showNotification(message, type = 'info') {
     // Supprimer les notifications existantes
     document.querySelectorAll('.alert-notification').forEach(n => n.remove());
@@ -821,253 +820,92 @@ function showNotification(message, type = 'info') {
     }, 3000);
 }
 
-// Fonction pour générer le QR code
-function generateQRCode() {
-    console.log("Génération du QR code... type:", window.currentQRType);
+// ================== GÉNÉRATION DU QR CODE (FRONTEND UNIQUEMENT) ==================
+// Remplace la fonction generateQRCode et sendDataToBackend pour générer le QR code côté JS uniquement
 
+function generateQRCode() {
+    let content = '';
     const fileTypes = ['image', 'audio', 'video', 'pdf'];
 
-    if (fileTypes.includes(window.currentQRType)) {
-        // Vérifier si un fichier est téléversé
-        if (!window.uploadedQRFile) {
-            showNotification('Veuillez téléverser un fichier', 'error');
-            return;
-        }
+    disableExportButtons();
 
-        // Afficher un avertissement à l'utilisateur
-        showNotification(
-            "Attention : Le QR code généré pointera vers un lien local temporaire. Pour un QR code partageable, hébergez votre fichier et collez son URL dans le mode 'URL'.",
-            "warning"
-        );
-
-        // Générer un lien local temporaire (fonctionne uniquement sur l'appareil courant)
-        const objectUrl = URL.createObjectURL(window.uploadedQRFile);
-        generateQRFromContent(objectUrl);
-
-        // Libérer l'URL après un certain temps pour éviter les fuites mémoire
-        setTimeout(() => {
-            URL.revokeObjectURL(objectUrl);
-        }, 60000);
-
-    } else {
-        // Pour les autres types
-        const content = getContentForQRType();
-        if (!content) {
-            return;
-        }
-
-        showLoading(true);
-        generateQRFromContent(content);
-    }
-}
-
-// Fonction principale de génération de QR
-function generateQRFromContent(content) {
-    // Options de génération
-    const options = {
-        width: parseInt(document.getElementById('qrSize')?.value || 300),
-        height: parseInt(document.getElementById('qrSize')?.value || 300),
-        colorDark: document.getElementById('qrColor')?.value || '#000000',
-        colorLight: document.getElementById('bgColor')?.value || '#ffffff',
-        correctLevel: QRCode.CorrectLevel.M,
-        margin: 1
-    };
-    
-    // Effacer la preview précédente
     const qrPreview = document.getElementById('qrPreview');
-    qrPreview.innerHTML = '';
-    
-    // Créer le canvas
-    const canvas = document.createElement('canvas');
-    qrPreview.appendChild(canvas);
-    
-    // Générer le QR code
-    QRCode.toCanvas(canvas, content, options, function(error) {
-        showLoading(false);
-
-        if (error) {
-            console.error('Erreur de génération:', error);
-            showNotification('Erreur: ' + error.message, 'error');
-            return;
-        }
-
-        window.generatedQR = canvas;
-
-        // Appliquer le logo si présent
-        if (window.currentLogo) {
-            addLogoToQR(canvas);
-        }
-
-        // Activer les boutons d'export
-        enableExportButtons();
-
-        // Mettre à jour la preview scan
-        updateScanPreview(content);
-
-        // Ajouter à l'historique
-        addQRToHistory(window.currentQRType, content, window.uploadedQRFile?.name);
-
-        showNotification('QR code généré avec succès !', 'success');
-    });
-}
-
-function showLoading(show) {
-    const qrPreview = document.getElementById('qrPreview');
-    if (!qrPreview) return;
-    
-    if (show) {
+    if (qrPreview) {
         qrPreview.innerHTML = `
             <div class="text-center py-4">
                 <div class="spinner-border text-primary" role="status">
-                    <span class="visually-hidden">Chargement...</span>
+                    <span class="visually-hidden">Préparation...</span>
                 </div>
-                <p class="mt-3 text-muted">Génération en cours...</p>
+                <p class="mt-3 text-muted">Génération du QR code...</p>
             </div>
         `;
     }
-}
 
-function updateScanPreview(content) {
-    const scanPreview = document.getElementById('scanPreview');
-    if (!scanPreview) return;
-    
-    const fileTypes = ['image', 'audio', 'video', 'pdf'];
-    
-    if (fileTypes.includes(window.currentQRType) && window.uploadedQRFile) {
-        const fileIcon = {
-            'image': 'bi-image',
-            'audio': 'bi-file-music',
-            'video': 'bi-file-play',
-            'pdf': 'bi-file-earmark-pdf'
-        }[window.currentQRType] || 'bi-file';
-        
-        scanPreview.innerHTML = `
-            <div class="file-preview-scan text-center p-3">
-                <i class="bi ${fileIcon} fs-1 text-primary mb-3"></i>
-                <p class="fw-medium mb-2">Fichier ${window.currentQRType}</p>
-                <p class="text-muted small mb-1"><strong>${window.uploadedQRFile.name}</strong></p>
-                <p class="text-muted x-small mb-3">${(window.uploadedQRFile.size / 1024).toFixed(2)} KB</p>
-            </div>
-        `;
-    } else {
-        // Afficher un aperçu générique basé sur le type
-        let previewHTML = '';
-        switch(window.currentQRType) {
-            case 'url':
-                previewHTML = `
-                    <div class="url-preview">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="url-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" 
-                                 style="width: 40px; height: 40px;">
-                                <i class="bi bi-link-45deg"></i>
-                            </div>
-                            <div>
-                                <p class="fw-bold mb-0">Site Web</p>
-                                <p class="text-muted small mb-0">${content.substring(0, 50)}${content.length > 50 ? '...' : ''}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                break;
-            case 'tel':
-                previewHTML = `
-                    <div class="tel-preview text-center p-3">
-                        <i class="bi bi-telephone fs-1 text-primary mb-3"></i>
-                        <p class="fw-medium mb-2">Appel téléphonique</p>
-                        <p class="text-muted small mb-1">${content.replace('tel:', '')}</p>
-                    </div>
-                `;
-                break;
-            case 'email':
-                previewHTML = `
-                    <div class="email-preview text-center p-3">
-                        <i class="bi bi-envelope fs-1 text-primary mb-3"></i>
-                        <p class="fw-medium mb-2">Email</p>
-                        <p class="text-muted small mb-1">${content.substring(7, content.indexOf('?')) || content.substring(7)}</p>
-                    </div>
-                `;
-                break;
-            case 'whatsapp':
-                previewHTML = `
-                    <div class="whatsapp-preview text-center p-3">
-                        <i class="bi bi-whatsapp fs-1 text-success mb-3"></i>
-                        <p class="fw-medium mb-2">Message WhatsApp</p>
-                        <p class="text-muted small mb-1">${content.substring(13, content.indexOf('?')) || content.substring(13)}</p>
-                    </div>
-                `;
-                break;
-            case 'wifi':
-                previewHTML = `
-                    <div class="wifi-preview text-center p-3">
-                        <i class="bi bi-wifi fs-1 text-primary mb-3"></i>
-                        <p class="fw-medium mb-2">Connexion WiFi</p>
-                        <p class="text-muted small mb-1">Scannez pour vous connecter</p>
-                    </div>
-                `;
-                break;
-            default:
-                previewHTML = `
-                    <div class="scan-preview-content text-center p-3">
-                        <i class="bi bi-qr-code-scan text-primary fs-1 mb-3"></i>
-                        <p class="fw-medium mb-2">Contenu scanné:</p>
-                        <p class="text-muted small mb-0">${content.substring(0, 100)}${content.length > 100 ? '...' : ''}</p>
-                    </div>
-                `;
+    // Gestion des fichiers à encoder (image/audio/video/pdf)
+    if (fileTypes.includes(window.currentQRType)) {
+        if (!window.uploadedQRFile) {
+            showNotification('Veuillez téléverser un fichier', 'error');
+            updateScanPreview('');
+            return;
         }
-        scanPreview.innerHTML = previewHTML;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            // Pour le frontend pur, on encode le fichier en base64 dans le QR (attention à la taille)
+            const base64 = event.target.result.split(',')[1];
+            showQRResultFromContent(base64);
+        };
+        reader.onerror = function() {
+            showNotification('Erreur lors de la lecture du fichier', 'error');
+            updateScanPreview('');
+        };
+        reader.readAsDataURL(window.uploadedQRFile);
+        return;
     }
+
+    // Pour les autres types
+    content = getContentForQRType();
+    if (!content) {
+        updateScanPreview('');
+        return;
+    }
+    showQRResultFromContent(content);
 }
 
-function addLogoToQR(canvas) {
-    if (!window.currentLogo || !canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    const size = canvas.width;
-    
-    // Taille du logo (1/5 du QR)
-    const logoSize = Math.floor(size / 5);
-    const logoX = (size - logoSize) / 2;
-    const logoY = (size - logoSize) / 2;
-    
-    // Dessiner un fond blanc pour le logo
-    ctx.fillStyle = document.getElementById('bgColor')?.value || '#ffffff';
-    ctx.fillRect(logoX - 4, logoY - 4, logoSize + 8, logoSize + 8);
-    
-    // Créer et dessiner l'image du logo
-    const img = new Image();
-    img.onload = function() {
-        ctx.drawImage(img, logoX, logoY, logoSize, logoSize);
-    };
-    img.src = window.currentLogo;
+// Génère et affiche le QR code côté JS (lib qrcode)
+function showQRResultFromContent(content) {
+    const qrPreview = document.getElementById('qrPreview');
+    if (!qrPreview) return;
+    qrPreview.innerHTML = `<div class="text-center py-4"><div class="spinner-border text-primary"></div></div>`;
+    setTimeout(() => {
+        try {
+            qrPreview.innerHTML = `<div id="qrCodeCanvas"></div>`;
+            QRCode.toCanvas(
+                document.getElementById('qrCodeCanvas'),
+                content,
+                {
+                    width: parseInt(document.getElementById('qrSize')?.value || 300),
+                    color: {
+                        dark: document.getElementById('qrColor')?.value || '#000000',
+                        light: document.getElementById('bgColor')?.value || '#ffffff'
+                    }
+                },
+                function (error) {
+                    if (error) {
+                        showNotification('Erreur lors de la génération du QR code.', 'error');
+                        qrPreview.innerHTML = `<div class="qr-placeholder"><i class="bi bi-qr-code fs-1 text-muted"></i><p class="mt-3 text-muted">Votre QR code apparaîtra ici</p></div>`;
+                    } else {
+                        showNotification('QR code généré avec succès !', 'success');
+                    }
+                }
+            );
+        } catch (e) {
+            showNotification('Erreur lors de la génération du QR code.', 'error');
+            qrPreview.innerHTML = `<div class="qr-placeholder"><i class="bi bi-qr-code fs-1 text-muted"></i><p class="mt-3 text-muted">Votre QR code apparaîtra ici</p></div>`;
+        }
+    }, 300);
 }
 
-function enableExportButtons() {
-    const buttons = [
-        'downloadPNG', 'downloadSVG', 'downloadPDF',
-        'shareWhatsApp', 'shareTelegram', 'copyLink',
-        'embedCode', 'copyDataUrl', 'simulateScan', 'testQR'
-    ];
-    
-    buttons.forEach(btnId => {
-        const btn = document.getElementById(btnId);
-        if (btn) btn.disabled = false;
-    });
-}
-
-function disableExportButtons() {
-    const buttons = [
-        'downloadPNG', 'downloadSVG', 'downloadPDF',
-        'shareWhatsApp', 'shareTelegram', 'copyLink',
-        'embedCode', 'copyDataUrl', 'simulateScan', 'testQR'
-    ];
-    
-    buttons.forEach(btnId => {
-        const btn = document.getElementById(btnId);
-        if (btn) btn.disabled = true;
-    });
-}
-
-// Fonctions pour l'historique
+// ================== HISTORIQUE ==================
 function addQRToHistory(type, content, fileName = null) {
     const historyItem = {
         type: type,
@@ -1184,7 +1022,7 @@ function updateHistoryDisplay(history) {
     historyContainer.innerHTML = html;
 }
 
-// Écouteur pour changer le type QR
+// ================== CHANGEMENT DE TYPE QR ==================
 document.querySelectorAll('.qr-type-btn').forEach(btn => {
     btn.addEventListener('click', function() {
         const newType = this.dataset.type;
@@ -1243,7 +1081,6 @@ document.querySelectorAll('.qr-type-btn').forEach(btn => {
     });
 });
 
-// Fonction pour mettre à jour le titre et la description
 function updateTitleAndDescription(type) {
     const titles = {
         'url': 'QR Code pour URL/Site Web',
@@ -1284,7 +1121,7 @@ function updateTitleAndDescription(type) {
     if (descElement) descElement.textContent = descriptions[type] || 'Créez un QR code personnalisé.';
 }
 
-// Initialisation
+// ================== INITIALISATION GLOBALE ==================
 document.addEventListener('DOMContentLoaded', function() {
     console.log("DOM chargé, initialisation...");
     initFileUploads();
@@ -1294,10 +1131,10 @@ document.addEventListener('DOMContentLoaded', function() {
     // Ajouter un gestionnaire pour le formulaire
     const qrForm = document.getElementById('qrForm');
     if (qrForm) {
-        qrForm.addEventListener('submit', function(e) {
+        qrForm.onsubmit = function(e) {
             e.preventDefault();
             generateQRCode();
-        });
+        };
     }
     
     // Initialiser les boutons d'export comme désactivés

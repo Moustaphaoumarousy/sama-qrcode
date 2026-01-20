@@ -18,12 +18,182 @@
     <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
     
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/qr.css">
-    <link rel="stylesheet" href="assets/css/qr-advanced.css">
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <link rel="stylesheet" href="./assets/css/qr.css">
+    <link rel="stylesheet" href="./assets/css/qr-advanced.css">
     
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.ico">
+    <style>
+        body { font-family: 'Montserrat', Arial, sans-serif; background: #f8fafc; }
+        .navbar {
+            z-index: 1040;
+        }
+        .sub-navbar {
+            background: #f1f5f9;
+            border-bottom: 2px solid #e0e7ef;
+            margin-bottom: 0.5rem;
+            position: sticky;
+            top: 64px; /* hauteur de la navbar */
+            z-index: 1039;
+        }
+        @media (max-width: 991.98px) {
+            .sub-navbar {
+                top: 56px; /* hauteur navbar sur mobile */
+            }
+        }
+        body {
+            /* Ajoute un padding-top pour éviter que le contenu soit caché sous la navbar et la sous-navbar */
+            padding-top: 112px;
+        }
+        .sub-navbar .btn {
+            border-radius: 2rem;
+            font-size: 0.92rem;
+            padding: 0.35rem 1.1rem;
+            font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+        }
+        .sub-navbar .btn.active, .sub-navbar .btn:focus {
+            background: linear-gradient(90deg, #6366f1 30%, #06b6d4 100%);
+            color: #fff !important;
+            border: none;
+            box-shadow: 0 2px 12px rgba(99,102,241,0.08);
+        }
+        .sub-navbar .btn i {
+            font-size: 1.1em;
+        }
+        .card, .qr-glass {
+            font-size: 0.97rem;
+        }
+        .form-label, .form-text, .input-group-text, .form-check-label, .accordion-button, .accordion-body, .btn, .metric-item, .footer, .footer-link, .footer-title, .footer-text, .badge, .history-item, .scan-preview-content, .download-section, .metrics-card {
+            font-size: 0.97rem !important;
+        }
+        .display-5, .display-6, h1, h2, h3, h4, h5, h6 {
+            font-size: 1.25rem !important;
+        }
+        .qr-type-btn {
+            min-width: 120px;
+        }
+        .advanced-options, .personalization-section {
+            font-size: 0.97rem;
+        }
+        .accordion-button {
+            font-size: 0.97rem;
+        }
+        .form-check-label, .form-check-input {
+            font-size: 0.97rem;
+        }
+        .btn, .btn-lg, .btn-outline-primary, .btn-outline-secondary, .btn-outline-success, .btn-outline-info {
+            font-size: 0.97rem;
+        }
+        .form-control, .form-select, .form-range, .form-control-color {
+            font-size: 0.97rem;
+        }
+        .footer .footer-link, .footer .footer-title, .footer .footer-text, .footer .badge {
+            font-size: 0.95rem !important;
+        }
+        .history-item, .scan-preview-content, .metrics-card, .download-section {
+            font-size: 0.95rem !important;
+        }
+        .metrics-card h6, .download-section h6, .history-section h6 {
+            font-size: 1rem !important;
+        }
+        /* Option bar always visible */
+        .advanced-options .accordion-collapse,
+        .advanced-options .accordion-body {
+            display: block !important;
+            opacity: 1 !important;
+            height: auto !important;
+            position: static !important;
+        }
+        .advanced-options .accordion-button {
+            background: #f8fafc;
+            color: #6366f1;
+            font-weight: 600;
+            border-bottom: 1px solid #e0e7ef;
+            box-shadow: none;
+        }
+        .advanced-options .accordion-button:not(.collapsed) {
+            background: #f1f5f9;
+            color: #312e81;
+        }
+        /* Hide the toggle arrow since always open */
+        .advanced-options .accordion-button::after {
+            display: none;
+        }
+        /* Responsive fix for small screens */
+        @media (max-width: 600px) {
+            .sub-navbar .btn { min-width: 90px; font-size: 0.85rem; }
+            .card, .qr-glass, .form-label, .form-text, .input-group-text, .form-check-label, .accordion-button, .accordion-body, .btn, .metric-item, .footer, .footer-link, .footer-title, .footer-text, .badge, .history-item, .scan-preview-content, .download-section, .metrics-card {
+                font-size: 0.90rem !important;
+            }
+        }
+        /* Footer gradient and neon effect - Enhanced */
+        .footer {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-top: 4px solid transparent;
+            border-image: linear-gradient(90deg, #6366f1, #06b6d4) 1;
+            position: relative;
+            overflow: hidden;
+        }
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #6366f1, #06b6d4, transparent);
+        }
+        .footer-logo {
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #6366f1 30%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+        .footer .social-links .btn-outline-light {
+            border-width: 2px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 0.75rem;
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .footer .social-links .btn-outline-light:hover {
+            background: linear-gradient(90deg, #6366f1 0%, #06b6d4 100%);
+            color: #fff;
+            border-color: transparent;
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 4px 15px rgba(99,102,241,0.4);
+        }
+        .footer-link {
+            color: #cbd5e1 !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 0;
+        }
+        .footer-link::before {
+            content: '›';
+            position: absolute;
+            left: -15px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            color: #6366f1;
+        }
+        .footer-link:hover {
+            color: #fff !important;
+            padding-left: 15px;
+        }
+        .footer-link:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+    </style>
 </head>
 <body>
 
@@ -52,7 +222,7 @@
             </a>
             
             <!-- Bouton Créer Carte -->
-            <a href="carte.html" class="btn btn-outline-primary me-2 nav-btn">
+            <a href="card.html" class="btn btn-outline-primary me-2 nav-btn">
                 <i class="bi bi-person-vcard me-2"></i>
                 <span class="d-none d-md-inline">Créer une Carte</span>
             </a>
@@ -66,10 +236,10 @@
     </div>
 </nav>
 
-<!-- Sous-navigation - Types de QR Codes -->
-<div class="sub-navbar py-3 bg-light border-bottom">
+<!-- Sous-navigation - Types de QR Codes (carrousel horizontal) -->
+<div class="sub-navbar py-2 bg-light border-bottom">
     <div class="container">
-        <div class="d-flex flex-wrap justify-content-center gap-2">
+        <div id="qrTypeCarousel" class="d-flex overflow-auto flex-nowrap gap-2" style="scroll-behavior:smooth;">
             <button class="btn qr-type-btn active" data-type="url">
                 <i class="bi bi-link-45deg me-2"></i>URL/Site Web
             </button>
@@ -110,6 +280,13 @@
                 <i class="bi bi-calendar-event me-2"></i>Événement
             </button>
         </div>
+        <!-- Flèches de navigation -->
+        <button type="button" class="btn btn-light btn-sm position-absolute start-0 top-50 translate-middle-y shadow" style="z-index:1050;" id="carouselLeft">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+        <button type="button" class="btn btn-light btn-sm position-absolute end-0 top-50 translate-middle-y shadow" style="z-index:1050;" id="carouselRight">
+            <i class="bi bi-chevron-right"></i>
+        </button>
     </div>
 </div>
 
@@ -136,17 +313,16 @@
                                 <!-- Le champ d'entrée est maintenant généré dynamiquement par le JS selon le type QR -->
                             </div>
 
-                            <!-- Section Options Avancées -->
+                            <!-- Section Options Avancées (toujours visible) -->
                             <div class="advanced-options mt-4">
                                 <div class="accordion" id="advancedAccordion">
                                     <div class="accordion-item border-0">
                                         <h2 class="accordion-header">
-                                            <button class="accordion-button bg-light text-dark fw-bold" type="button" 
-                                                    data-bs-toggle="collapse" data-bs-target="#advancedSettings">
+                                            <button class="accordion-button bg-light text-dark fw-bold" type="button" style="pointer-events:none;">
                                                 <i class="bi bi-gear me-2"></i>Options avancées
                                             </button>
                                         </h2>
-                                        <div id="advancedSettings" class="accordion-collapse collapse">
+                                        <div id="advancedSettings" class="accordion-collapse show">
                                             <div class="accordion-body pt-4">
                                                 
                                                 <!-- Encodage personnalisé -->
@@ -431,7 +607,7 @@
             <!-- Preview Droite -->
             <div class="col-lg-6">
                 <!-- Preview Card -->
-                <div class="sticky-xl-top" style="top: 100px;">
+                <div class="sticky-top" style="top: 100px;">
                     <div class="card border-0 shadow-lg">
                         <div class="card-header bg-gradient-primary text-white py-3">
                             <h4 class="fw-bold mb-0">
@@ -596,58 +772,65 @@
 </main>
 
 <!-- Footer -->
-<footer class="footer py-5 bg-dark text-white">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-4 mb-4 mb-lg-0">
-                <div class="footer-brand mb-4">
-                    <i class="bi bi-qr-code-scan fs-3 text-primary me-2"></i>
-                    <span class="footer-logo fw-bold fs-4">SamaQRCode</span>
+    <footer class="footer py-6 text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-5 mb-lg-0">
+                    <div class="footer-brand mb-4">
+                        <i class="bi bi-qr-code-scan fs-3 text-primary me-2"></i>
+                        <span class="footer-logo fw-bold fs-4">SamaQRCode</span>
+                    </div>
+                    <p class="footer-text text-secondary mb-4">
+                        Votre solution professionnelle pour QR codes et cartes digitales. Simple, rapide, efficace.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="btn btn-outline-light btn-sm me-2">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm me-2">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="#" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                    </div>
                 </div>
-                <p class="footer-text text-muted mb-4">
-                    Votre solution professionnelle pour QR codes et cartes digitales. Simple, rapide, efficace.
-                </p>
-            </div>
-            
-            <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
-                <h6 class="footer-title fw-bold mb-4">Produit</h6>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="qr.html" class="footer-link text-muted text-decoration-none">QR Code</a></li>
-                    <li class="mb-2"><a href="carte.html" class="footer-link text-muted text-decoration-none">Carte Digitale</a></li>
-                    <li class="mb-2"><a href="#demo" class="footer-link text-muted text-decoration-none">Démonstration</a></li>
-                </ul>
-            </div>
-            
-            <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
-                <h6 class="footer-title fw-bold mb-4">Entreprise</h6>
-                <ul class="list-unstyled">
-                    <li class="mb-2"><a href="#contact" class="footer-link text-muted text-decoration-none">Contact</a></li>
-                    <li class="mb-2"><a href="#" class="footer-link text-muted text-decoration-none">À propos</a></li>
-                    <li class="mb-2"><a href="#" class="footer-link text-muted text-decoration-none">Confidentialité</a></li>
-                </ul>
-            </div>
-            
-            <div class="col-lg-4 col-md-4">
-                <h6 class="footer-title fw-bold mb-4">Restez connecté</h6>
-                <div class="social-links mb-4">
-                    <a href="#" class="btn btn-outline-light btn-sm me-2">
-                        <i class="bi bi-facebook"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-light btn-sm me-2">
-                        <i class="bi bi-twitter"></i>
-                    </a>
-                    <a href="#" class="btn btn-outline-light btn-sm">
-                        <i class="bi bi-linkedin"></i>
-                    </a>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="footer-title fw-bold mb-4">Produit</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a href="qr.html" class="footer-link">QR Code</a></li>
+                        <li class="mb-3"><a href="card.html" class="footer-link">Carte Digitale</a></li>
+                        <li class="mb-3"><a href="#demo" class="footer-link">Démonstration</a></li>
+                    </ul>
                 </div>
-                <p class="footer-copyright text-muted small">
-                    © 2024 SamaQRCode. Conçu avec passion au Sénégal.
-                </p>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="footer-title fw-bold mb-4">Entreprise</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><a href="#contact" class="footer-link">Contact</a></li>
+                        <li class="mb-3"><a href="#" class="footer-link">À propos</a></li>
+                        <li class="mb-3"><a href="#" class="footer-link">Confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h6 class="footer-title fw-bold mb-4">Formats supportés</h6>
+                    <div class="formats-footer d-flex flex-wrap gap-2">
+                        <span class="badge bg-primary bg-opacity-25 text-primary">URL</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">Images</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">Vidéos</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">Audio</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">PDF</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">vCard</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">WiFi</span>
+                        <span class="badge bg-primary bg-opacity-25 text-primary">Localisation</span>
+                    </div>
+                    
+                    <p class="footer-copyright text-secondary small mt-5">
+                        © 2026 SamaQRCode. Conçu avec passion au Sénégal.
+                    </p>
+                </div>
             </div>
         </div>
-    </div>
-</footer>
-
+    </footer>
 <!-- Modal pour les médias -->
 <div class="modal fade" id="mediaModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
@@ -683,16 +866,24 @@
 
 <!-- JSZip pour export multiple -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 
-<!-- À la fin du body, dans cet ordre -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <!-- FileSaver pour téléchargement -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
 <!-- Charger le script principal APRÈS les fonctions de téléversement -->
-<script src="assets/js/qr.js"></script>
-<script src="assets/js/qr-advanced.js"></script>
-
+<script src="./assets/js/qr-advanced.js"></script>
+<script src="./assets/js/qr.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Carrousel navigation
+    const carousel = document.getElementById('qrTypeCarousel');
+    document.getElementById('carouselLeft').onclick = function() {
+        carousel.scrollBy({ left: -150, behavior: 'smooth' });
+    };
+    document.getElementById('carouselRight').onclick = function() {
+        carousel.scrollBy({ left: 150, behavior: 'smooth' });
+    };
+});
+</script>
 
 </body>
 </html>

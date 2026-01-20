@@ -14,7 +14,7 @@
         console.log("Fonctionnalités avancées initialisées");
     }
 
-    // ========== EXPORT ==========
+    // ========== EXPORT : BOUTONS & ACTIONS ==========
     function initExportEvents() {
         // Téléchargement PNG
         const downloadPNG = document.getElementById('downloadPNG');
@@ -77,6 +77,7 @@
         }
     }
 
+    // ========== EXPORT PNG ==========
     function downloadAsPNG() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à télécharger', 'error');
@@ -96,6 +97,7 @@
         }
     }
 
+    // ========== EXPORT SVG ==========
     function downloadAsSVG() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à télécharger', 'error');
@@ -126,11 +128,13 @@
         }
     }
 
+    // ========== EXPORT PDF (fallback PNG) ==========
     function downloadAsPDF() {
         downloadAsPNG();
         showNotification('PDF exporté (format PNG)', 'info');
     }
 
+    // ========== PARTAGE WHATSAPP ==========
     function shareViaWhatsApp() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à partager', 'error');
@@ -144,6 +148,7 @@
         window.open(whatsappUrl, '_blank');
     }
 
+    // ========== COPIE QR VERS CLIPBOARD ==========
     function copyQRToClipboard() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à copier', 'error');
@@ -177,6 +182,7 @@
         });
     }
 
+    // ========== CODE D'INTÉGRATION ==========
     function showEmbedCode() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à intégrer', 'error');
@@ -220,6 +226,7 @@
         });
     };
 
+    // ========== COPIE DATA URL ==========
     function copyDataUrlToClipboard() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à copier', 'error');
@@ -235,6 +242,7 @@
         });
     }
 
+    // ========== SIMULATION SCAN ==========
     function simulateQRScan() {
         const scanPreview = document.getElementById('scanPreview');
         if (scanPreview) {
@@ -247,6 +255,7 @@
         }
     }
 
+    // ========== TEST QR ==========
     function testQRCode() {
         if (!window.generatedQR) {
             showNotification('Aucun QR code à tester', 'error');
@@ -257,6 +266,7 @@
         window.open(qrDataURL, '_blank', 'width=400,height=400');
     }
 
+    // ========== EFFACER HISTORIQUE ==========
     function clearQRHistory() {
         if (confirm('Voulez-vous vraiment effacer tout l\'historique ?')) {
             localStorage.removeItem('samaQR_history');
